@@ -1,9 +1,9 @@
 # Hash Function Implementation Report
 
-**Author:** Jenna Hackett, 000969721
+**Author:** Jenna Hackett
 **Course:** ITSC 320 – Software Security
 **Instructor:** Kokub Sultan
-**Date:** July 17, 2026
+**Date:** July 2026
 
 ---
 
@@ -21,16 +21,16 @@ When applied to the list of Harry Potter character keys, the function produced t
 
 | Key        | Hash Value |
 | ---------- | ---------- |
-| harry      | 2          |
+| harry      | 0          |
 | hermione   | 5          |
-| ron        | 6          |
-| dumbledore | 2          |
-| voldemort  | 5          |
-| snape      | 0          |
-| draco      | 2          |
-| luna       | 6          |
+| ron        | 5          |
+| dumbledore | 9          |
+| voldemort  | 8          |
+| snape      | 5          |
+| draco      | 1          |
+| luna       | 2          |
 | neville    | 1          |
-| sirius     | 9          |
+| sirius     | 1          |
 
 ---
 
@@ -38,9 +38,8 @@ When applied to the list of Harry Potter character keys, the function produced t
 
 A collision occurs when two or more keys produce the same hash value. In the output above, several collisions are evident:
 
-- `harry`, `dumbledore`, and `draco` all hash to 2
-- `hermione` and `voldemort` both hash to 5
-- `ron` and `luna` both hash to 6
+- `hermione`, `ron`, and `snape` all hash to **5**
+- `draco`, `neville`, and `sirius` all hash to **1**
 
 Collisions are an inherent challenge in hashing — since the hash function maps a large input space to a fixed output range (0–9 in this case), it is statistically inevitable that some keys will share the same hash value. The smaller the output range, the more frequently collisions will occur.
 
@@ -62,7 +61,7 @@ Without salting, identical keys always produce identical hash values. This makes
 
 By adding a unique, random salt to each key before hashing, even identical keys will produce completely different hash values. This means an attacker cannot use a precomputed rainbow table — they would need to recompute the hash for every possible input combined with every possible salt, which is computationally infeasible.
 
-In this implementation, `os.urandom(16)` was used to generate a cryptographically secure random salt for each key. The salted hash function concatenates the salt with the key, sums the ASCII values of the combined string, and returns an 8-character hexadecimal string. As demonstrated in the script, the same key — `harry` — produces a completely different hash value each time it is hashed with a different salt, confirming that salting effectively prevents rainbow table attacks.
+In this implementation, `os.urandom(16)` was used to generate a cryptographically secure random salt for each key. The salted hash function concatenates the salt with the key, sums the ASCII values of the combined string, and returns an 8-character hexadecimal string. As demonstrated in the script, the same key — `harry` — produced three completely different hash values when hashed with different salts, confirming that salting effectively prevents rainbow table attacks.
 
 ---
 

@@ -1,11 +1,8 @@
 import os
 
 # Simple Hash Function
+# Converts key to string, sums ASCII values of each character and returns modulo 10 to get a hash value between 0 and 9.
 def simple_hash(key):
-    """
-    Converts key to string, sums ASCII values of each character,
-    and returns modulo 10 to get a hash value between 0 and 9.
-    """
     key_str = str(key)
     ascii_sum = sum(ord(char) for char in key_str)
     return ascii_sum % 10
@@ -34,17 +31,15 @@ for key in keys:
 
 
 # Collision Handling with Chaining
+# Represents a key-value pair node in a linked list.
 class Node:
-    """Represents a key-value pair node in a linked list."""
     def __init__(self, key, value):
         self.key = key
         self.value = value
         self.next = None
 
-
-class HashTable:
-    """Hash table that handles collisions using chaining."""
-    
+# Hash table that handles collisions using chaining.
+class HashTable:    
     def __init__(self, size=10):
         self.size = size
         self.table = [None] * self.size
@@ -89,18 +84,15 @@ for key in keys:
 
 
 # Fixed-Size Output
+# Takes a key and salt, concatenates them, sums ASCII values and returns an 8-character hexadecimal string.
 def salted_hash(key, salt):
-    """
-    Takes a key and salt, concatenates them, sums ASCII values,
-    and returns an 8-character hexadecimal string.
-    """
     combined = str(key) + str(salt)
     ascii_sum = sum(ord(char) for char in combined)
     # Format as 8-character hex string 
     return format(ascii_sum % (16**8), '08x')
 
 
-# Explore and Validate
+# Explore/validate
 print("\nSalted Hash Values: ")
 for key in keys:
     # Generate random salt
