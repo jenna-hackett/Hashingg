@@ -79,16 +79,16 @@ class HashTable:
 print("\nHash Table with Chaining: ")
 ht = HashTable()
 
-# Insert each key with its length as the value
+# Insert each key with its length as value
 for key in keys:
     ht.insert(key, len(key))
 
-# Search and print each key-value pair
+# Search/print each key-value pair
 for key in keys:
     print(f"{key}: {ht.search(key)}")
 
 
-# Fixed-Size Output with Salting (8-char hex string)
+# Fixed-Size Output
 def salted_hash(key, salt):
     """
     Takes a key and salt, concatenates them, sums ASCII values,
@@ -96,20 +96,20 @@ def salted_hash(key, salt):
     """
     combined = str(key) + str(salt)
     ascii_sum = sum(ord(char) for char in combined)
-    # Format as 8-character hex string, padded with zeros if necessary
+    # Format as 8-character hex string 
     return format(ascii_sum % (16**8), '08x')
 
 
-# Explore and Validate Salting
+# Explore and Validate
 print("\nSalted Hash Values: ")
 for key in keys:
-    # Generate a random salt using os.urandom()
+    # Generate random salt
     salt = os.urandom(16).hex()
     hashed = salted_hash(key, salt)
     print(f"{key} (salt={salt}): {hashed}")
 
 print("\nSame Key, Different Salts: ")
-# Demonstrating that the same key produces different hashes with different salts
+# Same key produces different hashes with different salts
 for i in range(3):
     salt = os.urandom(16).hex()
     print(f"harry (salt={salt}): {salted_hash('harry', salt)}")
